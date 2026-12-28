@@ -1,0 +1,1 @@
+"""Three CI reporting designs."""
