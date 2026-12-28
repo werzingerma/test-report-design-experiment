@@ -12,9 +12,14 @@ def as_json(result):
     return json.dumps(asdict(result))
 
 
+def as_markdown(result):
+    return f"**{result.status}** p={result.passed} f={result.failed} s={result.skipped}"
+
+
 FORMATS = {
     "text": as_text,
     "json": as_json,
+    "markdown": as_markdown,
 }
 
 

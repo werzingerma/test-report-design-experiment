@@ -13,4 +13,6 @@ def report(events, fmt="text"):
         return json.dumps(
             dict(status=status, passed=passed, failed=failed, skipped=skipped)
         ), release
+    if fmt == "markdown":
+        return f"**{status}** p={passed} f={failed} s={skipped}", release
     raise ValueError(fmt)
