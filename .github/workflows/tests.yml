@@ -1,0 +1,22 @@
+name: Replay CI report designs
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - run: uv run --locked ruff check
+      - run: uv run --locked ruff format --check
+      - run: uv run --locked pytest -q
+      - run: uv run --locked python -m analysis.history
+      - run: uv run --locked python -m analysis.probes
+      - run: uv run --locked python -m analysis.charts
+      - run: git diff --exit-code -- 'results/*.csv'
