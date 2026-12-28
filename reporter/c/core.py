@@ -18,7 +18,7 @@ def summarize(events):
 
 
 def can_release(result):
-    return result.status == "PASS"
+    return result.status == "PASS" and result.passed + result.failed >= 10
 
 
 def build(events, render):

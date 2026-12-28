@@ -6,7 +6,7 @@ def report(events, fmt="text"):
     failed = events.count("F")
     skipped = events.count("S")
     status = "FAIL" if failed else "PASS" if passed else "EMPTY"
-    release = status == "PASS"
+    release = status == "PASS" and passed + failed >= 10
     if fmt == "text":
         return f"{status} p={passed} f={failed} s={skipped}", release
     if fmt == "json":
