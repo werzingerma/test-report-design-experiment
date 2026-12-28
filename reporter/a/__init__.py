@@ -1,3 +1,6 @@
+import json
+
+
 def report(events, fmt="text"):
     passed = events.count("P")
     failed = events.count("F")
@@ -6,4 +9,8 @@ def report(events, fmt="text"):
     release = status == "PASS"
     if fmt == "text":
         return f"{status} p={passed} f={failed} s={skipped}", release
+    if fmt == "json":
+        return json.dumps(
+            dict(status=status, passed=passed, failed=failed, skipped=skipped)
+        ), release
     raise ValueError(fmt)
